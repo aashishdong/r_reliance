@@ -1,0 +1,15 @@
+{
+    "Distributors": true,
+    "Books": true,
+    "Core": true,
+    "CMS": false,
+    "Blogs": true,
+    "Videos": true,
+    "Settings": true,
+    "Users": true,
+    "AuditLog": true,
+    "Authors": true,
+    "Locations": true,
+    "Homepage": true,
+    "Messages": true
+}

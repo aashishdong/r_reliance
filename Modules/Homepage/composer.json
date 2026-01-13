@@ -1,0 +1,10 @@
+{
+    "name": "nwidart/homepage",
+    "autoload": {
+        "psr-4": {
+            "Modules\\Homepage\\": "app/",
+            "Modules\\Homepage\\Database\\Factories\\": "database/factories/",
+            "Modules\\Homepage\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

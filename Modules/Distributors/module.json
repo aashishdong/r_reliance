@@ -1,0 +1,11 @@
+{
+    "name": "Distributors",
+    "alias": "distributors",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Distributors\\Providers\\DistributorsServiceProvider"
+    ],
+    "files": []
+}

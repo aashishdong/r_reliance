@@ -1,0 +1,20 @@
+{
+    "name": "nwidart/authors",
+    "description": "",
+    "authors": [],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Authors\\": "app/",
+            "Modules\\Authors\\Database\\Factories\\": "database/factories/",
+            "Modules\\Authors\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

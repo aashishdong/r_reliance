@@ -1,0 +1,942 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Reliance Publication House API",
+        "description": "API documentation for Reliance Publication House backend system. This API provides endpoints for books, authors, blogs, videos, distributors, and homepage content management.",
+        "contact": {
+            "name": "API Support",
+            "email": "admin@reliancepublication.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/v1",
+            "description": "API V1 Server"
+        }
+    ],
+    "paths": {
+        "/authors": {
+            "get": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Get list of authors",
+                "description": "Returns paginated list of authors with optional filtering and search",
+                "operationId": "65aa4cab684609871d3ecf0b4c645af6",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search term to filter authors by name",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "John"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "current_page": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "John Doe"
+                                                    },
+                                                    "books_count": {
+                                                        "type": "integer",
+                                                        "example": 5
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 100
+                                        },
+                                        "per_page": {
+                                            "type": "integer",
+                                            "example": 12
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/authors/{slug}": {
+            "get": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Get author details",
+                "description": "Returns single author with their books",
+                "operationId": "95e85ac917245e713491430abfdc8576",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Author slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "john-doe"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "example": "John Doe"
+                                        },
+                                        "books": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "title": {
+                                                        "type": "string",
+                                                        "example": "Book Title"
+                                                    },
+                                                    "reviews_count": {
+                                                        "type": "integer",
+                                                        "example": 10
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Author not found"
+                    }
+                }
+            }
+        },
+        "/blogs": {
+            "get": {
+                "tags": [
+                    "Blogs"
+                ],
+                "summary": "Get list of blogs",
+                "description": "Returns paginated list of blogs with optional filtering and search",
+                "operationId": "3459748942173cd6339dda8edad0bd68",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search term to filter blogs by title or content",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "technology"
+                        }
+                    },
+                    {
+                        "name": "tag",
+                        "in": "query",
+                        "description": "Filter blogs by tag",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "Technology"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort order for blogs",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "latest",
+                                "oldest"
+                            ],
+                            "example": "latest"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "current_page": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "title": {
+                                                        "type": "string",
+                                                        "example": "Blog Title"
+                                                    },
+                                                    "date": {
+                                                        "type": "string",
+                                                        "example": "December 23, 2025"
+                                                    },
+                                                    "author": {
+                                                        "type": "string",
+                                                        "example": "John Doe"
+                                                    },
+                                                    "excerpt": {
+                                                        "type": "string",
+                                                        "example": "Blog excerpt..."
+                                                    },
+                                                    "content": {
+                                                        "type": "string",
+                                                        "example": "Full blog content"
+                                                    },
+                                                    "image": {
+                                                        "type": "string",
+                                                        "example": "https://example.com/image.jpg"
+                                                    },
+                                                    "category": {
+                                                        "type": "string",
+                                                        "example": "Technology"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string",
+                                                        "example": "blog-title"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 100
+                                        },
+                                        "per_page": {
+                                            "type": "integer",
+                                            "example": 9
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/blogs/{slug}": {
+            "get": {
+                "tags": [
+                    "Blogs"
+                ],
+                "summary": "Get blog details",
+                "description": "Returns single blog with full details including SEO metadata",
+                "operationId": "1b16bcc698f45008960faa9d334639c8",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Blog slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "blog-title"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "title": {
+                                            "type": "string",
+                                            "example": "Blog Title"
+                                        },
+                                        "date": {
+                                            "type": "string",
+                                            "example": "December 23, 2025"
+                                        },
+                                        "author": {
+                                            "type": "string",
+                                            "example": "John Doe"
+                                        },
+                                        "content": {
+                                            "type": "string",
+                                            "example": "Full blog content"
+                                        },
+                                        "image": {
+                                            "type": "string",
+                                            "example": "https://example.com/image.jpg"
+                                        },
+                                        "category": {
+                                            "type": "string",
+                                            "example": "Technology"
+                                        },
+                                        "slug": {
+                                            "type": "string",
+                                            "example": "blog-title"
+                                        },
+                                        "meta_title": {
+                                            "type": "string",
+                                            "example": "SEO Title"
+                                        },
+                                        "meta_description": {
+                                            "type": "string",
+                                            "example": "SEO Description"
+                                        },
+                                        "meta_keywords": {
+                                            "type": "string",
+                                            "example": "keyword1, keyword2"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Blog not found"
+                    }
+                }
+            }
+        },
+        "/books": {
+            "get": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Get list of books",
+                "description": "Returns paginated list of books with optional filtering",
+                "operationId": "86a6dad108876c64ae23400631d62d76",
+                "parameters": [
+                    {
+                        "name": "class",
+                        "in": "query",
+                        "description": "Filter by class/grade (e.g., '1', '2', 'All')",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        }
+                    },
+                    {
+                        "name": "subject",
+                        "in": "query",
+                        "description": "Filter by subject (e.g., 'math', 'science', 'All')",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "math"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search by title or author name",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "mathematics"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "title": {
+                                                        "type": "string",
+                                                        "example": "Mathematics Grade 10"
+                                                    },
+                                                    "author": {
+                                                        "type": "string",
+                                                        "example": "John Doe"
+                                                    },
+                                                    "price": {
+                                                        "type": "string",
+                                                        "example": "$25.00"
+                                                    },
+                                                    "cover": {
+                                                        "type": "string",
+                                                        "example": "https://example.com/cover.jpg"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "current_page": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "last_page": {
+                                            "type": "integer",
+                                            "example": 5
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 50
+                                        },
+                                        "per_page": {
+                                            "type": "integer",
+                                            "example": 12
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/books/{slug}": {
+            "get": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Get book details",
+                "description": "Returns detailed information about a specific book",
+                "operationId": "8f95962c7ade2c2555b2427a3ab8bc30",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Book slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "mathematics-grade-10"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "title": {
+                                            "type": "string",
+                                            "example": "Mathematics Grade 10"
+                                        },
+                                        "author": {
+                                            "type": "string",
+                                            "example": "John Doe"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "price": {
+                                            "type": "string",
+                                            "example": "$25.00"
+                                        },
+                                        "isbn": {
+                                            "type": "string"
+                                        },
+                                        "cover_images": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Book not found"
+                    }
+                }
+            }
+        },
+        "/distributors": {
+            "get": {
+                "tags": [
+                    "Distributors"
+                ],
+                "summary": "Get list of distributors",
+                "description": "Returns list of all distributors with their location details",
+                "operationId": "fc3cbd869a6cd9808aa633d98232076f",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer",
+                                                "example": 1
+                                            },
+                                            "name": {
+                                                "type": "string",
+                                                "example": "ABC Distributors"
+                                            },
+                                            "contact_number": {
+                                                "type": "string",
+                                                "example": "+977-9841234567"
+                                            },
+                                            "email_address": {
+                                                "type": "string",
+                                                "example": "contact@abc.com"
+                                            },
+                                            "city": {
+                                                "type": "string",
+                                                "example": "Kathmandu"
+                                            },
+                                            "website": {
+                                                "type": "string",
+                                                "example": "https://abc.com"
+                                            },
+                                            "google_maps_address": {
+                                                "type": "string"
+                                            },
+                                            "remarks": {
+                                                "type": "string"
+                                            },
+                                            "province": {
+                                                "type": "string",
+                                                "example": "Bagmati"
+                                            },
+                                            "district": {
+                                                "type": "string",
+                                                "example": "Kathmandu"
+                                            },
+                                            "municipality": {
+                                                "type": "string",
+                                                "example": "Kathmandu Metropolitan City"
+                                            },
+                                            "full_address": {
+                                                "type": "string",
+                                                "example": "Kathmandu, Kathmandu Metropolitan City, Kathmandu, Bagmati"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/distributors/{id}": {
+            "get": {
+                "tags": [
+                    "Distributors"
+                ],
+                "summary": "Get distributor details",
+                "description": "Returns detailed information about a specific distributor",
+                "operationId": "27f94a38e49d45cf5356543dc8de5195",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Distributor ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "example": "ABC Distributors"
+                                        },
+                                        "contact_number": {
+                                            "type": "string",
+                                            "example": "+977-9841234567"
+                                        },
+                                        "email_address": {
+                                            "type": "string",
+                                            "example": "contact@abc.com"
+                                        },
+                                        "city": {
+                                            "type": "string",
+                                            "example": "Kathmandu"
+                                        },
+                                        "website": {
+                                            "type": "string",
+                                            "example": "https://abc.com"
+                                        },
+                                        "google_maps_address": {
+                                            "type": "string"
+                                        },
+                                        "remarks": {
+                                            "type": "string"
+                                        },
+                                        "province": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "province_name": {
+                                                    "type": "string",
+                                                    "example": "Bagmati"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "district": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "district_name": {
+                                                    "type": "string",
+                                                    "example": "Kathmandu"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "municipality": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string",
+                                                    "example": "Kathmandu Metropolitan City"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "full_address": {
+                                            "type": "string",
+                                            "example": "Kathmandu, Kathmandu Metropolitan City, Kathmandu, Bagmati"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Distributor not found"
+                    }
+                }
+            }
+        },
+        "/videos": {
+            "get": {
+                "tags": [
+                    "Videos"
+                ],
+                "summary": "Get list of videos",
+                "description": "Returns paginated list of videos with optional search",
+                "operationId": "20bf7cb35c7de95b78c02aaf9e45d414",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search term to filter videos by title or description",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "tutorial"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "current_page": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "title": {
+                                                        "type": "string",
+                                                        "example": "Video Title"
+                                                    },
+                                                    "description": {
+                                                        "type": "string",
+                                                        "example": "Video description"
+                                                    },
+                                                    "video_url": {
+                                                        "type": "string",
+                                                        "example": "https://youtube.com/watch?v=123"
+                                                    },
+                                                    "thumbnail": {
+                                                        "type": "string",
+                                                        "example": "https://example.com/thumbnail.jpg"
+                                                    },
+                                                    "duration": {
+                                                        "type": "string",
+                                                        "example": "5:30"
+                                                    },
+                                                    "views": {
+                                                        "type": "string",
+                                                        "example": "1.2K"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string",
+                                                        "example": "video-title"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 100
+                                        },
+                                        "per_page": {
+                                            "type": "integer",
+                                            "example": 12
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/videos/{slug}": {
+            "get": {
+                "tags": [
+                    "Videos"
+                ],
+                "summary": "Get video details",
+                "description": "Returns single video with full details including SEO metadata",
+                "operationId": "99573ff35fda8e6b8501d79f6f5e9b81",
+                "parameters": [
+                    {
+                        "name": "slug",
+                        "in": "path",
+                        "description": "Video Slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "video-title"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "title": {
+                                            "type": "string",
+                                            "example": "Video Title"
+                                        },
+                                        "description": {
+                                            "type": "string",
+                                            "example": "Video description"
+                                        },
+                                        "video_url": {
+                                            "type": "string",
+                                            "example": "https://youtube.com/watch?v=123"
+                                        },
+                                        "thumbnail": {
+                                            "type": "string",
+                                            "example": "https://example.com/thumbnail.jpg"
+                                        },
+                                        "slug": {
+                                            "type": "string",
+                                            "example": "video-title"
+                                        },
+                                        "meta_title": {
+                                            "type": "string",
+                                            "example": "SEO Title"
+                                        },
+                                        "meta_description": {
+                                            "type": "string",
+                                            "example": "SEO Description"
+                                        },
+                                        "meta_keywords": {
+                                            "type": "string",
+                                            "example": "keyword1, keyword2"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Video not found"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "Enter your bearer token in the format: Bearer {token}",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Books",
+            "description": "Operations related to books"
+        },
+        {
+            "name": "Authors",
+            "description": "Operations related to authors"
+        },
+        {
+            "name": "Blogs",
+            "description": "Operations related to blog posts"
+        },
+        {
+            "name": "Videos",
+            "description": "Operations related to videos"
+        },
+        {
+            "name": "Distributors",
+            "description": "Operations related to distributors"
+        }
+    ]
+}

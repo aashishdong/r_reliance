@@ -1,0 +1,20 @@
+{
+    "name": "nwidart/locations",
+    "description": "",
+    "authors": [],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Locations\\": "app/",
+            "Modules\\Locations\\Database\\Factories\\": "database/factories/",
+            "Modules\\Locations\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

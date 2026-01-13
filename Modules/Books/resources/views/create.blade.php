@@ -1,0 +1,27 @@
+@extends('layouts.backend_components.layout.app')
+
+@section('title', 'Add New Book')
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header border-0 pt-6">
+                    <div class="card-title">
+                        <h3>Add New Book</h3>
+                    </div>
+                </div>
+                <div class="card-body py-4">
+                    <form id="kt_books_form" action="{{ route('books.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        
+                        @include('books::form')
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    @include('books::validation')
+@endsection

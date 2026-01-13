@@ -1,0 +1,11 @@
+0000000000000000000000000000000000000000 8697a9a529ab736d4e0271345b1dfc79b1a6ed70 sanam <shtsomeone@gmail.com> 1766380866 +0545	clone: from https://git.anoopinnovations.com/ai-projects/reliance_backend.git
+8697a9a529ab736d4e0271345b1dfc79b1a6ed70 8697a9a529ab736d4e0271345b1dfc79b1a6ed70 sanam <shtsomeone@gmail.com> 1766393145 +0545	checkout: moving from ai_main to testing
+8697a9a529ab736d4e0271345b1dfc79b1a6ed70 81129ba6e36ad9d0ae458a60c0555bedb2d97b4a sanam <shtsomeone@gmail.com> 1766393400 +0545	commit: fixes
+81129ba6e36ad9d0ae458a60c0555bedb2d97b4a d9e266c7c8a03938c12008943f517b6013d61511 sanam <shtsomeone@gmail.com> 1766393828 +0545	commit (merge): Merge branch 'ai_main' of https://git.anoopinnovations.com/ai-projects/reliance_backend into testing
+d9e266c7c8a03938c12008943f517b6013d61511 1b20477614d13c27b1839dbcb74cfdb12f8483ab sanam <shtsomeone@gmail.com> 1766398586 +0545	commit: tes
+1b20477614d13c27b1839dbcb74cfdb12f8483ab 064fc97ff7df144c5aa622633acf90acddb2202d sanam <shtsomeone@gmail.com> 1766401864 +0545	commit: add swagger
+064fc97ff7df144c5aa622633acf90acddb2202d 1b0ffa94dbca2d5a69c8ec8215120082eb87dd73 sanam <shtsomeone@gmail.com> 1766473691 +0545	commit: api
+1b0ffa94dbca2d5a69c8ec8215120082eb87dd73 553a59776aa866b30c36f9dbebe34d35c10c0e32 sanam <shtsomeone@gmail.com> 1766489322 +0545	commit: fixes
+553a59776aa866b30c36f9dbebe34d35c10c0e32 548759e05cebb79ca07e32ef8ee30c00d294dbcb sanam <shtsomeone@gmail.com> 1766558397 +0545	commit: fixes
+548759e05cebb79ca07e32ef8ee30c00d294dbcb 82cf3ef5a2c277023fae6ba8a74aaaaaa996c6ad sanam <shtsomeone@gmail.com> 1766567857 +0545	commit: fixes
+82cf3ef5a2c277023fae6ba8a74aaaaaa996c6ad 8de661ef75f505da8a650450883d2a2904f29735 sanam <shtsomeone@gmail.com> 1766571550 +0545	commit: fixes

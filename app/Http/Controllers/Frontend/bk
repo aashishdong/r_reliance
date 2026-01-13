@@ -1,0 +1,239 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\Muncipality;
+use Illuminate\Http\Request;
+use App\Helpers\TableHelper;
+use App\Models\Author;
+use App\Models\Blog;
+use App\Models\Book;
+use App\Models\Distributor;
+use App\Models\District;
+use App\Models\Video;
+use Illuminate\Support\Facades\DB;
+
+class WebsiteController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $books = Book::get();
+        $authors = Author::get();
+        $distributors = Distributor::get();
+        $videos = Video::get();
+        $blogs = Blog::get();
+
+        // // $books = collect(TableHelper::fetchTableData('books'));
+        // $authors = TableHelper::fetchTableData('authors');
+        // $distributors = TableHelper::fetchTableData('distributors');
+        // $videos = TableHelper::fetchTableData('videos');
+
+        return view('index', [
+            'books' => $books,
+            'authors' => $authors,
+            'distributors' => $distributors,
+            'videos' => $videos,
+            'blogs' => $blogs,
+
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function genres(Request $request ,$class)
+    {
+        // dd($request->keyword);
+        // Fetch all genres and books
+        // $genres = TableHelper::fetchTableData('genres');
+        // $books = TableHelper::fetchTableData('books');
+        $books = Book::get();
+        
+
+        if(isset($request->keyword) && $request->keyword !== null){
+            $search = $request->keyword;
+            $books  = Book::orderBy('id', 'DESC')
+                ->where('title', 'LIKE', '%' . $search . '%')
+                ->orWhere('subject', 'LIKE', '%' . $search . '%')
+                ->orWhere('description', 'LIKE', '%' . $search . '%')
+                ->latest()->get();
+        }else if ($class !== "all") {
+            $class = (int) $class; // Ensure it's an integer
+
+            // Filter books where the class matches
+            $books = array_filter($books, fn($book) => isset($book->class) && (int) $book->class === $class);
+        }
+        // Pass both to the view
+        return view('pages.genre.genre', [
+            // 'genres' => $genres,
+            'books' => $books
+        ]);
+    }
+
+
+
+    public function bookDetail($id)
+    {
+        $books = Book::get();
+        $book = Book::with('author')->findOrFail($id);
+        return view('pages.genre.book-detail', [
+            'books' => $books,
+            'book' => $book,
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function news()
+    {
+        $videos = Video::get();
+        return view('pages.news.videos',compact('videos'));
+    }
+
+
+
+      /**
+     * Store a newly created resource in storage.
+     */
+    public function posts()
+    {
+ 
+        $posts = Blog::get();
+        return view('pages.news.blogs' , compact('posts'));
+    }
+
+    
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function newsDetail(Blog $blog , $id)
+    {
+        $books = Book::get();
+        $newsDetails = $blog;
+        $otherBlog = Video::where('id', '!=', $blog->id)->get();
+        return view('pages.news.news-detail', ['newsDetails' => $newsDetails, 'books' => $books, 'otherBlog' => $otherBlog]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function authors()
+    {
+        $authors = Author::with('books')->get();
+        return view('pages.author.author', compact('authors'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function contact()
+    {
+        $books = TableHelper::fetchTableData('books');
+        $contacts = TableHelper::fetchTableData('contacts');
+        return view('pages.contact', ['contacts' => $contacts, 'books' => $books,]);
+    }
+
+    public function policy()
+    {
+        $books = TableHelper::fetchTableData('books');
+        $policies = TableHelper::fetchTableData('policies');
+        return view('pages.policy', ['policies' => $policies, 'books' => $books,]);
+    }
+
+    public function distributor()
+    {
+        $distributors = TableHelper::fetchTableData('distributors');
+        $books = TableHelper::fetchTableData('books');
+        return view('pages.distributor', ['distributors' => $distributors, 'books' => $books,]);
+    }
+
+    public function about()
+    {
+        $books = TableHelper::fetchTableData('books');
+        $about = TableHelper::fetchTableData('about');
+        return view('pages.about', ['about' => $about, 'books' => $books,]);
+    }
+
+    // login
+    public function login()
+    {
+        $books = TableHelper::fetchTableData('books');
+        return view('auth.login', ['books' => $books,]);
+    }
+
+    public function getDistricts(Request $request)
+    {
+        $districts = District::where('province_id', $request->province_id)->get();
+        return response()->json(['districts' => $districts]);
+    }
+
+    public function getAllFilters()
+{
+    $districts = District::all();
+    $municipalities = Muncipality::all();
+
+    return response()->json([
+        'districts' => $districts,
+        'municipalities' => $municipalities,
+    ]);
+}
+
+
+    public function filterDistributors(Request $request)
+    {
+        $query = Distributor::query();
+
+        if ($request->province_id) {
+            $query->where('province_id', $request->province_id);
+        }
+
+        if ($request->district_id) {
+            $query->where('district_id', $request->district_id);
+        }
+
+        if ($request->muncipality_id) {
+            $query->where('muncipality_id', $request->muncipality_id);
+        }
+
+        $distributors = $query->get();
+
+        $html = '';
+        foreach ($distributors as $i => $distributor) {
+            $provinceName = $distributor->province->province_name ?? 'No Province';
+            $districtName = $distributor->district->district_name ?? 'No District';
+            $municipalityName = $distributor->muncipality->name ?? 'No Municipality';
+            $city = $distributor->city ?? 'No City';
+
+            $html .= '<tr>
+                        <td>' . ($i + 1) . '</td>
+                        <td>' . $distributor->name . '</td>
+                        <td>' . $provinceName . ', ' . $districtName . ', ' . $municipalityName . ', ' . $city . '</td>
+                        <td>' . $distributor->contact_number . '</td>
+                        <td>' . $distributor->email_address . '</td>
+                        <td><a href="' . $distributor->google_maps_address . '" target="_blank">Locate <i class="fa-solid fa-arrow-right px-3"></i></a></td>
+                      </tr>';
+        }
+
+        return response()->json(['html' => $html]);
+    }
+
+    public function setAuthorDetails(Author $author)
+    {
+        $booksCount = $author->books()->count(); // Manually count the books
+        return response()->json([
+            'id' => $author->id,
+            'name' => $author->name,
+            'email' => $author->email,
+            'bio' => $author->bio,
+            'linkedin_profile' => $author->linkedin_profile,
+            'books_count' => $booksCount,
+            'photo'=>$author->photo,
+        ]);
+    }
+
+}

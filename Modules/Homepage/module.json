@@ -1,0 +1,11 @@
+{
+    "name": "Homepage",
+    "alias": "homepage",
+    "description": "Homepage dynamic content management including testimonials, partners, impact stats, and social media links",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Homepage\\Providers\\HomepageServiceProvider"
+    ],
+    "files": []
+}

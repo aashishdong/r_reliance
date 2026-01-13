@@ -1,0 +1,13 @@
+HTTrack3.49-2+htsswf+htsjava launched on Sat, 18 Jan 2025 17:36:18 at https://techzaa.in/rasket/react.html +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://techzaa.in/rasket/react.html -O1 "C:\My Web Sites\dashboard" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+17:37:28	Warning: 	file not stored in cache due to bogus state (incomplete type with OK (200), size 0): https://apexcharts.com/samples/assets/series1000.js
+17:37:44	Error: 	"Not Found" (404) at link https://techzaa.in/rasket/assets/js/components/form-wizard.js (from https://techzaa.in/rasket/admin/forms-wizard.html)
+
+HTTrack Website Copier/3.49-2 mirror complete in 1 minutes 26 seconds : 225 links scanned, 223 files written (22891951 bytes overall) [12131822 bytes received at 141067 bytes/sec], 12644233 bytes transferred using HTTP compression in 149 files, ratio 14%, 11.8 requests per connection
+(1 errors, 1 warnings, 0 messages)
