@@ -108,7 +108,7 @@ class DistributorController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'contact_number' => 'required|string|max:255',
-            'email_address' => 'nullable|email|max:255',
+            'email_address' => 'required|email|max:255',
             'google_maps_address' => 'nullable|string',
             'website' => 'nullable|url',
             'remarks' => 'nullable|string',

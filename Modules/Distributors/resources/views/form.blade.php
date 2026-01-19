@@ -76,7 +76,7 @@
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="province_id" class="form-label">Province</label>
+                            <label for="province_id" class="form-label">Province<span class="text-danger">*</span></label>
                             <select class="form-select  @error('province_id') is-invalid @enderror distributor_s2" id="province_id" name="province_id"  data-placeholder="Select Province">
                                 <option value="">Select Province</option>
                                 @foreach($provinces ?? [] as $province)
@@ -87,7 +87,7 @@
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="district_id" class="form-label">District</label>
+                            <label for="district_id" class="form-label">District<span class="text-danger">*</span></label>
                             <select class="form-select  @error('district_id') is-invalid @enderror distributor_s2" id="district_id" name="district_id"  data-placeholder="Select District">
                                 <option value="">Select District</option>
                             </select>
@@ -95,7 +95,7 @@
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="muncipality_id" class="form-label">Municipality</label>
+                            <label for="muncipality_id" class="form-label">Municipality<span class="text-danger">*</span></label>
                             <select class="form-select  @error('muncipality_id') is-invalid @enderror distributor_s2" id="muncipality_id" name="muncipality_id"   data-placeholder="Select Municipality">
                                 <option value="">Select Municipality</option>
                             </select>
@@ -103,7 +103,7 @@
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="city" class="form-label">City/Tole</label>
+                            <label for="city" class="form-label">City/Tole<span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('city') is-invalid @enderror" id="city" name="city" value="{{ old('city', $distributor->city ?? '') }}">
                             @error('city')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>

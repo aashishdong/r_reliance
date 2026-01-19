@@ -158,7 +158,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="province_id" class="form-label">Province</label>
+                            <label for="province_id" class="form-label">Province<span class="text-danger">*</span></label>
                             <select class="form-select  <?php $__errorArgs = ['province_id'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -183,7 +183,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="district_id" class="form-label">District</label>
+                            <label for="district_id" class="form-label">District<span class="text-danger">*</span></label>
                             <select class="form-select  <?php $__errorArgs = ['district_id'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -205,7 +205,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="muncipality_id" class="form-label">Municipality</label>
+                            <label for="muncipality_id" class="form-label">Municipality<span class="text-danger">*</span></label>
                             <select class="form-select  <?php $__errorArgs = ['muncipality_id'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -227,7 +227,7 @@ unset($__errorArgs, $__bag); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendB
                         </div>
 
                         <div class="mb-3 fv-row">
-                            <label for="city" class="form-label">City/Tole</label>
+                            <label for="city" class="form-label">City/Tole<span class="text-danger">*</span></label>
                             <input type="text" class="form-control <?php $__errorArgs = ['city'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
