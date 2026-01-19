@@ -13,11 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // $this->call(AuthorsTableSeeder::class); 
+        // $this->call(AuthorsTableSeeder::class);
 
-        $this->call(UsersTableSeeder::class);
+        // $this->call(UsersTableSeeder::class);
         // $this->call(BlogsTableSeeder::class);
-        $this->call(\Modules\Books\Database\Seeders\BookSeeder::class);
+        // $this->call(\Modules\Books\Database\Seeders\BookSeeder::class);
 
         $this->call(\Modules\Locations\Database\Seeders\ProvincesTableSeeder::class);
         $this->call(\Modules\Locations\Database\Seeders\DistrictsTableSeeder::class);

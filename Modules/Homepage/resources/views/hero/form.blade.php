@@ -37,7 +37,7 @@
                     <div class="card-body text-center">
                         <div class="image-input image-input-outline" data-kt-image-input="true" style="background-image: url('{{ asset('metronic/media/svg/avatars/blank.svg') }}')">
                             <div class="image-input-wrapper w-300px h-300px" style="background-image: url('{{ isset($hero) && $hero->image ? asset($hero->image) : asset('metronic/media/svg/avatars/blank.svg') }}')"></div>
-                            
+
                             <label class="btn btn-icon btn-circle btn-color-muted btn-active-color-primary w-25px h-25px bg-body shadow"
                             data-kt-image-input-action="change"
                             data-bs-toggle="tooltip"
@@ -49,13 +49,13 @@
                                      <input type="hidden" name="existing_hero_image" value="{{ $hero->image }}">
                                 @endif
                             </label>
-                            
+
                             <span class="btn btn-icon btn-circle btn-color-muted btn-active-color-primary w-25px h-25px bg-body shadow"
                             data-kt-image-input-action="cancel"
                             title="Cancel image">
                                 <i class="ki-outline ki-cross fs-3"></i>
                             </span>
-                            
+
                             <span class="btn btn-icon btn-circle btn-color-muted btn-active-color-primary w-25px h-25px bg-body shadow"
                             data-kt-image-input-action="remove"
                             title="Remove image">

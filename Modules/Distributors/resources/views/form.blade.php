@@ -120,7 +120,7 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
 $(document).ready(function() {
-   
+
 
           $('.distributor_s2').select2({
             placeholder: 'Select',
@@ -137,7 +137,7 @@ $(document).ready(function() {
         const provinceId = $(this).val();
         districtSelect.empty().append('<option value="">Select District</option>');
         municipalitySelect.empty().append('<option value="">Select Municipality</option>');
-       
+
         if (provinceId) {
             $.ajax({
                 url: "{{ route('distributors.get-districts') }}",
@@ -164,7 +164,7 @@ $(document).ready(function() {
         municipalitySelect.empty().append('<option value="">Select Municipality</option>');
 
         if (districtId) {
-          
+
             $.ajax({
                 url: "{{ route('distributors.get-municipalities') }}",
                 type: "GET",

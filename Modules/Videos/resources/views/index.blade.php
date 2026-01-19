@@ -46,7 +46,7 @@
                             <td>{{ Str::limit($video->description, 50) }}</td>
                             <td>
                                 @if($video->video_url)
-                                <a href="{{ $video->video_url }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bx bx-link-external"></i></a>
+                                <a href="{{ $video->video_url }}"  target="_blank" class="btn btn-sm btn-outline-primary"><i class="bx bx-link-external"></i></a>
                                 @else
                                 N/A
                                 @endif
@@ -59,7 +59,7 @@
                                     :delete="route('videos.destroy', $video->id)" />
                             </td>
                         </tr>
-                       
+
                         @endforeach
                     </tbody>
                 </table>

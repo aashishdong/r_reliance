@@ -89,10 +89,10 @@ class DistributorController extends Controller
             $distributor = Distributor::findOrFail($request->distributor_id);
             $distributor->update($validated);
         }
+        // return response()->json(['message' => 'Distributor added successfully.']);
 
-
-        return response()->json(['message' => 'Distributor added successfully.']);
-    }
+            return redirect(route('distributors.index'));
+}
 
     // Show the details of a specific distributor
     public function show($id)
@@ -132,7 +132,8 @@ class DistributorController extends Controller
         ]);
 
         // Return a response indicating the update was successful
-        return response()->json(['message' => 'Distributor updated successfully.']);
+        // return response()->json(['message' => 'Distributor updated successfully.']);
+        return redirect(route('distributors.index'));
     }
 
 
@@ -142,7 +143,8 @@ class DistributorController extends Controller
         $distributor->delete();
         if (request()->expectsJson()) {
             return response()->json(['message' => 'Distributor deleted successfully.']);
-        }
+            }
+            return redirect(route('distributors.index'));
     }
 
     // Fetch districts by province

@@ -37,13 +37,13 @@
             </div>
 
             <div class="col-xl-1 d-flex align-items-center gap-1">
-                {{-- <!-- Theme Color (Light/Dark) -->
+                <!-- Theme Color (Light/Dark) -->
                 <div class="topbar-item">
                     <button type="button" class="topbar-button" id="light-dark-mode">
                         <iconify-icon icon="solar:moon-broken" class="fs-24 align-middle light-mode"></iconify-icon>
                         <iconify-icon icon="solar:sun-broken" class="fs-24 align-middle dark-mode"></iconify-icon>
                     </button>
-                </div> --}}
+                </div>
 
                 <!-- Theme Setting -->
                 <div class="topbar-item d-none d-md-flex">
@@ -226,7 +226,7 @@
                       $("#profileSettingsModal").modal("hide");
                             toastr.success(response.message);
                             $(".update-profile-form")[0].reset(); // Show success message using toastr
-                        } 
+                        }
                     },
                 error: function(response, status) {
                 let errorMessage = response.responseJSON?.message || "An error occurred";

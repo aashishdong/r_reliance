@@ -23,7 +23,7 @@ class AuthorController extends Controller
     {
         if ($request->ajax()) {
             $data = Author::select(['id', 'name', 'contact', 'email', 'photo', 'linkedin_profile', 'bio']);
-            
+
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('actions', function ($row) {
@@ -36,7 +36,7 @@ class AuthorController extends Controller
                 ->rawColumns(['actions'])
                 ->make(true);
         }
-        
+
         $authors = Author::latest()->paginate(25);
         return view('authors::index', compact('authors'));
     }
@@ -135,7 +135,7 @@ class AuthorController extends Controller
         }
 
         $author->delete();
-   return redirect()->route('authors.index')->with('success', 'Author deleted successfully.');    
+   return redirect()->route('authors.index')->with('success', 'Author deleted successfully.');
         // return response()->json([
         //     'success' => true,
         //     'message' => 'Author deleted successfully!'

@@ -30,7 +30,7 @@
                             <label class="required form-label">Price (Rs.)</label>
                             <div class="input-group input-group-solid">
                                 <span class="input-group-text">Rs.</span>
-                                <input type="number" name="price" class="form-control form-control-solid" placeholder="0.00" step="0.01" value="{{ old('price', $book->price ?? '') }}" required />
+                                <input type="number" name="price" class="form-control form-control-solid" placeholder="0.00" step="1" value="{{ old('price', $book->price ?? '') }}" required />
                             </div>
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                         <label class="form-label">About This Book</label>
                         <textarea name="description" class="form-control form-control-solid" rows="4" placeholder="Detailed description of the book">{{ old('description', $book->description ?? '') }}</textarea>
                     </div>
-                    
+
                     <div class="mb-5 fv-row">
                         <label class="form-label">What You'll Learn (Key Features)</label>
                         <textarea name="key_features" class="form-control form-control-solid" rows="4" placeholder="List key learning outcomes or features">{{ old('key_features', $book->key_features ?? '') }}</textarea>
@@ -72,7 +72,7 @@
                             <input type="number" name="total_pages" class="form-control form-control-solid" placeholder="Total pages" value="{{ old('total_pages', $book->total_pages ?? '') }}" />
                         </div>
                     </div>
-                    
+
                     <div class="row mb-5">
                         <div class="col-md-4 fv-row">
                             <label class="form-label">Language</label>
@@ -147,11 +147,11 @@
                 <div class="card-body text-center pt-0">
                     <style> .image-input-placeholder { background-image: url('{{ asset('metronic/media/svg/avatars/blank.svg') }}'); } [data-bs-theme="dark"] .image-input-placeholder { background-image: url('{{ asset('metronic/media/svg/avatars/blank-dark.svg') }}'); } </style>
                     <div class="image-input image-input-empty image-input-outline image-input-placeholder mb-3" data-kt-image-input="true">
-                        <?php 
+                        <?php
                             $currentCover = null;
                             if(isset($book) && $book->cover_image) {
                                  $covers = json_decode($book->cover_image, true) ?? [];
-                                 $currentCover = $covers[0] ?? null; 
+                                 $currentCover = $covers[0] ?? null;
                                  // Handle case where cover_image exists but logic saved specific string instead of array previously (backward compat)
                                  if(!$currentCover && !is_array(json_decode($book->cover_image, true))) $currentCover = $book->cover_image;
                             }
@@ -193,10 +193,10 @@
             </div>
 
             <!-- SEO & Metadata Card (Moved to Right) -->
-            <x-forms.seo-card 
-                :metaTitle="$book->meta_title ?? ''" 
-                :metaDescription="$book->meta_description ?? ''" 
-                :metaKeywords="$book->meta_keywords ?? ''" 
+            <x-forms.seo-card
+                :metaTitle="$book->meta_title ?? ''"
+                :metaDescription="$book->meta_description ?? ''"
+                :metaKeywords="$book->meta_keywords ?? ''"
             />
 
             <!-- Publish Action Card (Moved to Bottom) -->
